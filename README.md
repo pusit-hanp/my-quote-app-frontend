@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# My Quote & Voting App - Frontend
+
+A web application for viewing, adding, voting on, and searching quotes. Built with Next.js and React using TypeScript.
+
+## Features
+
+- **User Authentication:**
+  - User Registration
+  - User Login (JWT Authentication)
+- **Quote Management:**
+  - Display a list of quotes
+  - Add new quotes via a dedicated form
+  - Vote on quotes (one vote per user per quote)
+    - Vote button visually disables and changes text after a vote.
+- **Search & Interaction:**
+  - Search quotes by content or author (with debounced input for smooth typing)
+  - Filter quotes (backend supports, frontend integration pending UI)
+  - Sort quotes (backend supports, frontend integration pending UI)
+
+## Technologies Used
+
+- **Frontend Framework:** Next.js (React)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **Hooks:** React Hooks (`useState`, `useEffect`, `useCallback`), custom `useDebounce` hook
+- **Routing:** Next.js Router
+- **API Client:** Standard Fetch API
 
 ## Getting Started
 
-First, run the development server:
+Follow these instructions to get the frontend application up and running on your local machine.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### Prerequisites
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Node.js (LTS version recommended) & npm (or Yarn)
+- Git
+- **The Backend API must be running.** (See [My Quote & Voting App - Backend](https://github.com/pusit-hanp/my-quote-app-backend))
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Installation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/pusit-hanp/my-quote-app-frontend
+    cd my-quote-app-frontend
+    ```
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    # or yarn install
+    ```
 
-## Learn More
+### Configuration
 
-To learn more about Next.js, take a look at the following resources:
+1.  Create a `.env.local` file in the root of the `my-quote-app-frontend` directory:
+    ```
+    NEXT_PUBLIC_BACKEND_URL=http://localhost:3000
+    ```
+    (Ensure this matches the port your backend is running on.)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Running the Application
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1.  **Start the backend server first** (refer to the backend's README for detailed instructions).
+2.  **Start the frontend development server:**
+    ```bash
+    npm run dev
+    # or yarn dev
+    ```
+3.  Open your browser and navigate to `http://localhost:3001` (or the port indicated in your terminal).
 
-## Deploy on Vercel
+## Backend Repository
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- (https://github.com/your-username/my-quote-app-backend)
